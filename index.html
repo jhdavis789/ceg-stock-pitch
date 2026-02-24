@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constellation Energy (CEG) — Investment Case</title>
+
+    <!-- Fonts: Manrope from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Light background, dark navy blue accent
+           Clean and professional — content over fanciness
+           =========================================== */
+        :root {
+            /* Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-accent: #eff6ff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent: #1e3a5f;
+            --accent-bright: #2563eb;
+            --accent-light: #bfdbfe;
+            --accent-bg: #dbeafe;
+            --border: #e2e8f0;
+            --positive: #059669;
+            --negative: #dc2626;
+            --highlight: #fef3c7;
+
+            /* Typography — all clamp() for responsive scaling */
+            --font-display: 'Manrope', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            --title-size: clamp(1.75rem, 5vw, 3.5rem);
+            --h2-size: clamp(1.25rem, 3vw, 2.25rem);
+            --h3-size: clamp(1rem, 2vw, 1.5rem);
+            --body-size: clamp(0.75rem, 1.3vw, 1.05rem);
+            --small-size: clamp(0.6rem, 1vw, 0.85rem);
+            --table-size: clamp(0.55rem, 0.9vw, 0.8rem);
+
+            /* Spacing — all clamp() */
+            --slide-padding: clamp(1.5rem, 4vw, 4rem);
+            --content-gap: clamp(0.75rem, 2vw, 1.75rem);
+            --element-gap: clamp(0.3rem, 1vw, 0.75rem);
+
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration: 0.5s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            height: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===========================================
+           SLIDE CONTAINER
+           Each slide = exact viewport height, no scrolling
+           =========================================== */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            padding: var(--slide-padding);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        /* ===========================================
+           SLIDE VARIANTS
+           =========================================== */
+
+        /* Title slide — centered, prominent */
+        .slide.title-slide {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: center;
+            align-items: center;
+        }
+
+        .slide.title-slide .slide-content {
+            align-items: center;
+            gap: var(--content-gap);
+        }
+
+        .slide.title-slide h1 {
+            font-size: var(--title-size);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .slide.title-slide .subtitle {
+            font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+        }
+
+        .slide.title-slide .meta {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .slide.title-slide .meta-item {
+            text-align: center;
+        }
+
+        .slide.title-slide .meta-label {
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+        }
+
+        .slide.title-slide .meta-value {
+            font-size: clamp(1.1rem, 2.5vw, 2rem);
+            font-weight: 700;
+        }
+
+        .slide.title-slide .recommendation {
+            display: inline-block;
+            background: #22c55e;
+            color: #ffffff;
+            padding: clamp(0.3rem, 0.8vw, 0.5rem) clamp(1rem, 2vw, 2rem);
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* Section header slide */
+        .slide.section-slide {
+            background: var(--bg-secondary);
+        }
+
+        .slide.section-slide .section-number {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            color: var(--accent-light);
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .slide.section-slide h2 {
+            font-size: var(--title-size);
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .slide.section-slide .section-desc {
+            font-size: var(--body-size);
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.5;
+        }
+
+        /* Content slides */
+        .slide h2 {
+            font-size: var(--h2-size);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: var(--content-gap);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+            padding-left: clamp(0.75rem, 1.5vw, 1.25rem);
+            border-left: 3px solid var(--accent-bright);
+        }
+
+        .slide.section-slide h2,
+        .slide.title-slide h1 {
+            border-left: none;
+            padding-left: 0;
+        }
+
+        /* ===========================================
+           CONTENT ELEMENTS
+           =========================================== */
+
+        /* Bullet lists */
+        .bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--element-gap);
+        }
+
+        .bullets li {
+            font-size: var(--body-size);
+            line-height: 1.45;
+            color: var(--text-primary);
+            padding-left: clamp(1rem, 2vw, 1.5rem);
+            position: relative;
+        }
+
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: clamp(0.4rem, 0.7vw, 0.55rem);
+            width: clamp(0.35rem, 0.5vw, 0.45rem);
+            height: clamp(0.35rem, 0.5vw, 0.45rem);
+            background: var(--accent-bright);
+            border-radius: 50%;
+        }
+
+        .bullets li strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Metric cards */
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: clamp(0.6rem, 1.5vw, 1.25rem);
+            text-align: center;
+        }
+
+        .metric-card .metric-label {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            margin-bottom: clamp(0.15rem, 0.5vw, 0.35rem);
+        }
+
+        .metric-card .metric-value {
+            font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .metric-card .metric-value.positive { color: var(--positive); }
+        .metric-card .metric-value.negative { color: var(--negative); }
+
+        .metric-card .metric-sub {
+            font-size: var(--small-size);
+            color: var(--text-muted);
+            margin-top: clamp(0.1rem, 0.3vw, 0.2rem);
+        }
+
+        /* Financial tables */
+        .table-wrapper {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--table-size);
+        }
+
+        thead th {
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            padding: clamp(0.3rem, 0.7vw, 0.55rem) clamp(0.3rem, 0.8vw, 0.6rem);
+            text-align: right;
+            white-space: nowrap;
+            font-size: var(--table-size);
+        }
+
+        thead th:first-child {
+            text-align: left;
+            border-radius: 4px 0 0 0;
+        }
+
+        thead th:last-child {
+            border-radius: 0 4px 0 0;
+        }
+
+        tbody td {
+            padding: clamp(0.25rem, 0.6vw, 0.45rem) clamp(0.3rem, 0.8vw, 0.6rem);
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        tbody td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        tbody tr:hover {
+            background: var(--accent-bg);
+        }
+
+        td.positive { color: var(--positive); font-weight: 600; }
+        td.negative { color: var(--negative); font-weight: 600; }
+        td.estimate { font-style: italic; color: var(--text-secondary); }
+
+        .table-note {
+            font-size: var(--small-size);
+            color: var(--text-muted);
+            margin-top: var(--element-gap);
+            font-style: italic;
+        }
+
+        /* Two-column layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: var(--content-gap);
+            }
+        }
+
+        .col h3 {
+            font-size: var(--h3-size);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: var(--element-gap);
+        }
+
+        /* Horizontal bar chart (CSS only) */
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.4rem, 1vh, 0.75rem);
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.4rem, 1vw, 0.75rem);
+        }
+
+        .bar-label {
+            font-size: var(--small-size);
+            font-weight: 600;
+            color: var(--text-secondary);
+            min-width: clamp(4rem, 10vw, 7rem);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: clamp(1.2rem, 2.5vh, 1.8rem);
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s var(--ease-out-expo);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: clamp(0.3rem, 0.5vw, 0.5rem);
+        }
+
+        .bar-fill span {
+            font-size: var(--small-size);
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .bar-fill.blue { background: var(--accent); }
+        .bar-fill.light-blue { background: var(--accent-bright); }
+        .bar-fill.green { background: var(--positive); }
+
+        /* Callout box */
+        .callout {
+            background: var(--accent-bg);
+            border-left: 3px solid var(--accent-bright);
+            padding: clamp(0.5rem, 1.2vw, 1rem) clamp(0.75rem, 1.5vw, 1.25rem);
+            border-radius: 0 6px 6px 0;
+            font-size: var(--body-size);
+            line-height: 1.45;
+            color: var(--text-primary);
+        }
+
+        .callout strong {
+            color: var(--accent);
+        }
+
+        /* Risk grid */
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        .risk-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: clamp(0.6rem, 1.2vw, 1rem);
+            border-top: 3px solid var(--negative);
+        }
+
+        .risk-card h4 {
+            font-size: var(--small-size);
+            font-weight: 700;
+            color: var(--negative);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: clamp(0.2rem, 0.5vw, 0.35rem);
+        }
+
+        .risk-card p {
+            font-size: var(--small-size);
+            line-height: 1.4;
+            color: var(--text-secondary);
+            margin-bottom: clamp(0.2rem, 0.4vw, 0.3rem);
+        }
+
+        .risk-card .mitigant {
+            font-size: var(--small-size);
+            color: var(--positive);
+            font-weight: 600;
+        }
+
+        .risk-card .mitigant::before {
+            content: '\2192 ';
+        }
+
+        /* Thesis overview pills */
+        .thesis-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.6rem, 1.5vh, 1.25rem);
+        }
+
+        .thesis-item {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(0.5rem, 1.5vw, 1.25rem);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: clamp(0.6rem, 1.5vw, 1.25rem);
+        }
+
+        .thesis-num {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            font-weight: 800;
+            color: var(--accent-bright);
+            line-height: 1;
+            min-width: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        .thesis-text h3 {
+            font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: clamp(0.1rem, 0.3vw, 0.2rem);
+        }
+
+        .thesis-text p {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Conclusion slide */
+        .slide.conclusion-slide {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .slide.conclusion-slide h2 {
+            color: #ffffff;
+            border-left-color: #22c55e;
+        }
+
+        .slide.conclusion-slide .bullets li {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .slide.conclusion-slide .bullets li::before {
+            background: #22c55e;
+        }
+
+        .slide.conclusion-slide .bullets li strong {
+            color: #ffffff;
+        }
+
+        .slide.conclusion-slide .callout {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #22c55e;
+            color: #ffffff;
+        }
+
+        .slide.conclusion-slide .callout strong {
+            color: #22c55e;
+        }
+
+        /* Slide number watermark */
+        .slide-num {
+            position: absolute;
+            bottom: clamp(0.5rem, 1.5vw, 1rem);
+            right: clamp(0.75rem, 2vw, 1.5rem);
+            font-size: var(--small-size);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .slide.title-slide .slide-num,
+        .slide.conclusion-slide .slide-num {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ===========================================
+           PROGRESS BAR
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-bright);
+            z-index: 100;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.5rem, 1.5vw, 1rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.3rem, 0.6vh, 0.5rem);
+            z-index: 90;
+        }
+
+        .nav-dot {
+            width: clamp(0.35rem, 0.5vw, 0.5rem);
+            height: clamp(0.35rem, 0.5vw, 0.5rem);
+            border-radius: 50%;
+            background: var(--text-muted);
+            opacity: 0.3;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+            border: none;
+            padding: 0;
+        }
+
+        .nav-dot.active {
+            opacity: 1;
+            background: var(--accent-bright);
+            transform: scale(1.4);
+        }
+
+        .nav-dot:hover {
+            opacity: 0.7;
+        }
+
+        /* ===========================================
+           ANIMATIONS — subtle reveals
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration) var(--ease-out-expo),
+                        transform var(--duration) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(1) { transition-delay: 0.05s; }
+        .reveal:nth-child(2) { transition-delay: 0.12s; }
+        .reveal:nth-child(3) { transition-delay: 0.19s; }
+        .reveal:nth-child(4) { transition-delay: 0.26s; }
+        .reveal:nth-child(5) { transition-delay: 0.33s; }
+        .reveal:nth-child(6) { transition-delay: 0.40s; }
+
+        /* Bar fill animation */
+        .slide:not(.visible) .bar-fill {
+            width: 0 !important;
+        }
+
+        /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           =========================================== */
+
+        /* Short viewports */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.5rem, 1.5vw, 1rem);
+                --title-size: clamp(1.4rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1.1rem, 2.5vw, 1.75rem);
+            }
+        }
+
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.35rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+                --table-size: clamp(0.5rem, 0.8vw, 0.7rem);
+            }
+
+            .nav-dots, .decorative {
+                display: none;
+            }
+        }
+
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --title-size: clamp(1.25rem, 7vw, 2.5rem);
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .risk-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation dots -->
+    <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+
+    <!-- =========================================
+         SLIDE 1: TITLE
+         ========================================= -->
+    <section class="slide title-slide" data-slide="0">
+        <div class="slide-content">
+            <div class="recommendation reveal">BUY</div>
+            <h1 class="reveal">Constellation Energy</h1>
+            <p class="subtitle reveal">The nuclear powerhouse at the center of America's energy future</p>
+            <div class="meta reveal">
+                <div class="meta-item">
+                    <div class="meta-label">Ticker</div>
+                    <div class="meta-value">CEG</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Price</div>
+                    <div class="meta-value">$347.12</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Market Cap</div>
+                    <div class="meta-value">$108.4B</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Upside</div>
+                    <div class="meta-value">15-20%</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">1 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 2: COMPANY OVERVIEW
+         ========================================= -->
+    <section class="slide" data-slide="1">
+        <div class="slide-content">
+            <h2 class="reveal">Company Overview</h2>
+            <ul class="bullets reveal">
+                <li><strong>Largest independent power producer</strong> in the United States</li>
+                <li>Operates <strong>21 of 94</strong> commercial nuclear reactors — nuclear provides ~20% of all U.S. electricity</li>
+                <li>Fleet capacity factor of <strong>94.6%</strong> (2024) — highest among all 9 U.S. nuclear fleet operators for 5 consecutive years</li>
+            </ul>
+            <div class="metric-row reveal" style="margin-top: var(--content-gap);">
+                <div class="metric-card">
+                    <div class="metric-label">Nuclear</div>
+                    <div class="metric-value">60%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Natural Gas</div>
+                    <div class="metric-value">20%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Gas + Oil</div>
+                    <div class="metric-value">6%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Hydro</div>
+                    <div class="metric-value">5%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Wind</div>
+                    <div class="metric-value">2.5%</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">2 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 3: INVESTMENT THESIS
+         ========================================= -->
+    <section class="slide" data-slide="2" style="background: var(--bg-secondary);">
+        <div class="slide-content">
+            <h2 class="reveal">Investment Thesis</h2>
+            <div class="thesis-list">
+                <div class="thesis-item reveal">
+                    <div class="thesis-num">1</div>
+                    <div class="thesis-text">
+                        <h3>Demand Inflection + Nuclear Margin Expansion</h3>
+                        <p>U.S. electricity demand is inflecting sharply upward driven by AI and data centers. Rising power prices flow disproportionately to nuclear margins given low fuel costs.</p>
+                    </div>
+                </div>
+                <div class="thesis-item reveal">
+                    <div class="thesis-num">2</div>
+                    <div class="thesis-text">
+                        <h3>Diversified Business Model With Dominant Market Position</h3>
+                        <p>#1 in commercial & industrial retail power with 21% market share, geographically diversified across multiple power regions.</p>
+                    </div>
+                </div>
+                <div class="thesis-item reveal">
+                    <div class="thesis-num">3</div>
+                    <div class="thesis-text">
+                        <h3>Transformative M&A and Long-Term Contracts</h3>
+                        <p>$26.6B Calpine acquisition (19% EPS accretive) plus 20-year PPAs with Microsoft and Meta lock in high-margin revenue for decades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">3 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 4: DEMAND INFLECTION
+         ========================================= -->
+    <section class="slide" data-slide="3">
+        <div class="slide-content">
+            <h2 class="reveal">U.S. Electricity Demand Is Inflecting Upward</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <ul class="bullets">
+                        <li>Demand was <strong>roughly flat from 2000-2020</strong> at ~3,800-4,000 TWh/yr</li>
+                        <li>Now inflecting sharply upward around 2025</li>
+                        <li>Projections reaching <strong>~5,000 TWh by 2030</strong></li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Key Demand Drivers</h3>
+                    <ul class="bullets">
+                        <li><strong>AI & data center buildout</strong> — explosive growth in compute demand</li>
+                        <li><strong>Electrification</strong> — transportation, heating, industrial</li>
+                        <li><strong>Climate policy</strong> — mandates pushing fossil fuel displacement</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                <strong>Key insight:</strong> Nuclear is the <em>only</em> scalable, net-zero baseload power option available today. Unlike solar and wind, nuclear runs 24/7 — exactly the reliability profile hyperscale data centers demand.
+            </div>
+        </div>
+        <div class="slide-num">4 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 5: NUCLEAR ECONOMICS
+         ========================================= -->
+    <section class="slide" data-slide="4">
+        <div class="slide-content">
+            <h2 class="reveal">Why Nuclear Captures Outsized Margin Expansion</h2>
+            <ul class="bullets reveal">
+                <li>Nuclear fuel (uranium) is a <strong>small fraction of total operating costs</strong> vs. natural gas plants</li>
+                <li>When wholesale power prices rise, nuclear generators <strong>capture nearly all the upside as margin</strong></li>
+                <li>Fleet capacity factor of <strong>96.8%</strong> (Q3 2025), peaking at <strong>98.8%</strong> in summer 2025</li>
+                <li>Each 1pp of capacity factor on the 22 GW fleet = ~$85-170M incremental annual revenue</li>
+            </ul>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                <strong>Result:</strong> EBITDA margin expanded from <strong>9.8%</strong> (2021) to <strong>22.9%</strong> (2024), projected to <strong>24.5%</strong> by 2027. Gross margin: 38.1% to 51.5%. Constellation has produced ~182M MWh in 2024 — highest total three-year capacity factor among all U.S. nuclear operators for 5 consecutive years.
+            </div>
+        </div>
+        <div class="slide-num">5 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 6: POLICY TAILWINDS
+         ========================================= -->
+    <section class="slide" data-slide="5" style="background: var(--bg-secondary);">
+        <div class="slide-content">
+            <h2 class="reveal">Bipartisan Policy Tailwinds</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>May 2025 Executive Order</h3>
+                    <ul class="bullets">
+                        <li><strong>18-month permitting limit</strong> for nuclear projects</li>
+                        <li><strong>Funding prioritization</strong> for nuclear capacity</li>
+                        <li><strong>Domestic uranium supply chain</strong> investment</li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Broader Policy Support</h3>
+                    <ul class="bullets">
+                        <li><strong>IRA Section 45U</strong> nuclear production tax credit</li>
+                        <li>Bipartisan consensus on nuclear as critical infrastructure</li>
+                        <li>Reduced regulatory risk and <strong>accelerated restart timelines</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">6 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 7: MARKET POSITION
+         ========================================= -->
+    <section class="slide" data-slide="6">
+        <div class="slide-content">
+            <h2 class="reveal">Dominant Retail Market Position</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>C&I Market Share</h3>
+                    <div class="bar-chart">
+                        <div class="bar-row">
+                            <span class="bar-label">CEG</span>
+                            <div class="bar-track">
+                                <div class="bar-fill blue" style="width: 100%;"><span>21%</span></div>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">NRG</span>
+                            <div class="bar-track">
+                                <div class="bar-fill light-blue" style="width: 76%;"><span>16%</span></div>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Vistra</span>
+                            <div class="bar-track">
+                                <div class="bar-fill light-blue" style="width: 48%;"><span>10%</span></div>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">BP</span>
+                            <div class="bar-track">
+                                <div class="bar-fill light-blue" style="width: 48%;"><span>10%</span></div>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">ENGIE</span>
+                            <div class="bar-track">
+                                <div class="bar-fill light-blue" style="width: 43%;"><span>9%</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col reveal">
+                    <h3>Scale & Diversification</h3>
+                    <ul class="bullets">
+                        <li><strong>~146M MWh</strong> electric load annually (2nd largest U.S. retail provider)</li>
+                        <li><strong>200 TWh</strong> electricity + <strong>800 Bcf</strong> natural gas per year</li>
+                        <li>Geographically diversified across Midwest, NY, ERCOT, and other regions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">7 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 8: REVENUE & MARGINS
+         ========================================= -->
+    <section class="slide" data-slide="7">
+        <div class="slide-content">
+            <h2 class="reveal">Revenue & Margin Profile</h2>
+            <div class="table-wrapper reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>2021</th>
+                            <th>2022</th>
+                            <th>2023</th>
+                            <th>2024</th>
+                            <th>2025E</th>
+                            <th>2026E</th>
+                            <th>2027E</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Revenue ($B)</td>
+                            <td>$19.6</td>
+                            <td>$24.4</td>
+                            <td>$24.9</td>
+                            <td>$23.6</td>
+                            <td class="estimate">$24.0</td>
+                            <td class="estimate">$24.9</td>
+                            <td class="estimate">$25.7</td>
+                        </tr>
+                        <tr>
+                            <td>YoY Growth</td>
+                            <td>—</td>
+                            <td class="positive">+24.4%</td>
+                            <td class="positive">+2.0%</td>
+                            <td class="negative">-5.4%</td>
+                            <td class="estimate">+1.7%</td>
+                            <td class="estimate">+3.5%</td>
+                            <td class="estimate">+3.4%</td>
+                        </tr>
+                        <tr>
+                            <td>Gross Margin</td>
+                            <td>38.1%</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>51.5%</td>
+                            <td class="estimate">~51.5%</td>
+                            <td class="estimate">~51.5%</td>
+                            <td class="estimate">~51.5%</td>
+                        </tr>
+                        <tr>
+                            <td>EBITDA Margin</td>
+                            <td>9.8%</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>22.9%</td>
+                            <td class="estimate">24.0%</td>
+                            <td class="estimate">24.2%</td>
+                            <td class="estimate">24.5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note reveal">Standalone basis, pre-Calpine acquisition. E = estimated.</p>
+        </div>
+        <div class="slide-num">8 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 9: EPS TRANSFORMATION
+         ========================================= -->
+    <section class="slide" data-slide="8">
+        <div class="slide-content">
+            <h2 class="reveal">EPS Transformation & Dividend Growth</h2>
+            <div class="table-wrapper reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>2021</th>
+                            <th>2022</th>
+                            <th>2023</th>
+                            <th>2024</th>
+                            <th>2025E</th>
+                            <th>2026E</th>
+                            <th>2027E</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EPS</td>
+                            <td class="negative">($0.63)</td>
+                            <td class="negative">($0.49)</td>
+                            <td class="positive">$5.12</td>
+                            <td class="positive">$11.98</td>
+                            <td class="estimate">$11.33</td>
+                            <td class="estimate">$11.83</td>
+                            <td class="estimate">$12.36</td>
+                        </tr>
+                        <tr>
+                            <td>DPS</td>
+                            <td>—</td>
+                            <td>$0.57</td>
+                            <td>—</td>
+                            <td>$1.42</td>
+                            <td class="estimate">$1.70</td>
+                            <td class="estimate">$2.37</td>
+                            <td class="estimate">$2.47</td>
+                        </tr>
+                        <tr>
+                            <td>Payout Ratio</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>~12%</td>
+                            <td class="estimate">~15%</td>
+                            <td class="estimate">~20%</td>
+                            <td class="estimate">~20%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                <strong>Standalone basis.</strong> EPS swung from negative territory to nearly $12 in three years — driven by nuclear margin expansion, operational improvements, and stronger contract structures.
+            </div>
+        </div>
+        <div class="slide-num">9 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 10: CALPINE ACQUISITION
+         ========================================= -->
+    <section class="slide" data-slide="9" style="background: var(--bg-secondary);">
+        <div class="slide-content">
+            <h2 class="reveal">Calpine Acquisition — $26.6B Transformative Deal</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>Deal Structure</h3>
+                    <ul class="bullets">
+                        <li><strong>$16.4B equity price</strong> — 50M shares + $4.5B cash</li>
+                        <li><strong>$12.7B net debt</strong> assumed</li>
+                        <li>Net purchase price: <strong>$26.6B at 7.9x</strong> 2026 EV/EBITDA</li>
+                        <li>Closed <strong>January 7, 2026</strong> (divested 6 plants for regulatory approval)</li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Strategic Rationale</h3>
+                    <ul class="bullets">
+                        <li>Combined entity: <strong>~60 GW capacity</strong> across nuclear, gas, geothermal, renewables</li>
+                        <li>7.9x multiple vs. Calpine's 2017 take-private at 9.1x — <strong>discount to prior deal</strong></li>
+                        <li>Management projects <strong>20% adj. EPS increase</strong> for 2026, +$2/share by 2029</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">10 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 11: PRO FORMA COMBINED
+         ========================================= -->
+    <section class="slide" data-slide="10">
+        <div class="slide-content">
+            <h2 class="reveal">Pro Forma Combined Financials</h2>
+            <div class="metric-row reveal">
+                <div class="metric-card">
+                    <div class="metric-label">Revenue Increase</div>
+                    <div class="metric-value positive">+58%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">EPS Accretion</div>
+                    <div class="metric-value positive">+19%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">PF EPS 2026E</div>
+                    <div class="metric-value">$14.10</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">PF EPS 2027E</div>
+                    <div class="metric-value">$14.90</div>
+                </div>
+            </div>
+            <div class="metric-row reveal" style="margin-top: var(--element-gap);">
+                <div class="metric-card">
+                    <div class="metric-label">PF P/E 2026E</div>
+                    <div class="metric-value">24.7x</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">PF P/E 2027E</div>
+                    <div class="metric-value">23.3x</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Acq. Multiple</div>
+                    <div class="metric-value positive">7.9x</div>
+                    <div class="metric-sub">EV/EBITDA</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Combined Capacity</div>
+                    <div class="metric-value">~60 GW</div>
+                </div>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                Pro forma P/E ratios are <strong>roughly in line with the broader market</strong> for a best-in-class, diversified clean energy company. S&P Global noted Calpine would have traded at the best multiples in the business as an IPO — making 7.9x extremely compelling.
+            </div>
+        </div>
+        <div class="slide-num">11 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 12: LANDMARK PPAs
+         ========================================= -->
+    <section class="slide" data-slide="11" style="background: var(--bg-secondary);">
+        <div class="slide-content">
+            <h2 class="reveal">Landmark 20-Year Power Purchase Agreements</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>Microsoft PPA — Crane Clean Energy</h3>
+                    <ul class="bullets">
+                        <li><strong>20-year PPA</strong> funding restart of Three Mile Island Unit 1</li>
+                        <li><strong>$1.6B investment</strong> (~$1,916/kW) for the 835 MW unit</li>
+                        <li><strong>$1B DOE loan</strong> at 0.375% interest — dramatically reduces cost of capital</li>
+                        <li>Timeline <strong>accelerated from 2028 to 2027</strong> — operational readiness target July 2027</li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Meta PPA — Clinton Clean Energy</h3>
+                    <ul class="bullets">
+                        <li><strong>20-year agreement</strong> tied to Clinton Clean Energy Center</li>
+                        <li>PPA pricing at <strong>$88/MWh</strong> vs. Street-assumed wholesale of $45/MWh</li>
+                        <li>Substantial revenue uplift as PPA penetration increases</li>
+                    </ul>
+                    <div class="callout" style="margin-top: var(--element-gap);">
+                        Only the <strong>2nd commercial U.S. nuclear plant ever restarted</strong> (after Palisades). NRC review actively underway; steam generators in good condition.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">12 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 13: PPA REVENUE SCENARIOS
+         ========================================= -->
+    <section class="slide" data-slide="12">
+        <div class="slide-content">
+            <h2 class="reveal">PPA Revenue Uplift by 2030</h2>
+            <p class="reveal" style="font-size: var(--body-size); color: var(--text-secondary); margin-bottom: var(--content-gap);">~200 TWh nuclear output | PPA price $88/MWh vs. wholesale $45/MWh | 3% CAGR base</p>
+            <div class="bar-chart reveal">
+                <div class="bar-row">
+                    <span class="bar-label">Wholesale Only</span>
+                    <div class="bar-track">
+                        <div class="bar-fill blue" style="width: 70%;"><span>~$27.5B</span></div>
+                    </div>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">20% PPA</span>
+                    <div class="bar-track">
+                        <div class="bar-fill blue" style="width: 82%;"><span>~$29.5B</span></div>
+                    </div>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">30% PPA</span>
+                    <div class="bar-track">
+                        <div class="bar-fill blue" style="width: 90%;"><span>~$30.3B</span></div>
+                    </div>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">40% PPA</span>
+                    <div class="bar-track">
+                        <div class="bar-fill green" style="width: 100%;"><span>~$31.3B</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                Divergence from wholesale-only scenario <strong>begins in 2027</strong> and widens significantly through 2030. Each 10% of PPA penetration adds ~$1-2B in incremental revenue.
+            </div>
+        </div>
+        <div class="slide-num">13 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 14: BALANCE SHEET
+         ========================================= -->
+    <section class="slide" data-slide="13">
+        <div class="slide-content">
+            <h2 class="reveal">Balance Sheet Health</h2>
+            <div class="table-wrapper reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>2024</th>
+                            <th>2025E</th>
+                            <th>2026E</th>
+                            <th>2027E</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Assets ($B)</td>
+                            <td>$52.9</td>
+                            <td class="estimate">—</td>
+                            <td class="estimate">—</td>
+                            <td class="estimate">$56.9</td>
+                        </tr>
+                        <tr>
+                            <td>LT Debt ($B)</td>
+                            <td>$7.4</td>
+                            <td class="estimate">$7.8</td>
+                            <td class="estimate">—</td>
+                            <td class="estimate">$8.5</td>
+                        </tr>
+                        <tr>
+                            <td>Net Cash ($B)</td>
+                            <td>—</td>
+                            <td class="estimate">$3.1</td>
+                            <td class="estimate">$4.8</td>
+                            <td class="estimate">$6.0</td>
+                        </tr>
+                        <tr>
+                            <td>Net Debt / Equity</td>
+                            <td>0.41x</td>
+                            <td class="estimate">~0.45x</td>
+                            <td class="estimate">~0.47x</td>
+                            <td class="estimate">~0.48x</td>
+                        </tr>
+                        <tr>
+                            <td>Net Debt / EBITDA</td>
+                            <td>1.0x</td>
+                            <td class="estimate">1.0x</td>
+                            <td class="estimate">1.0x</td>
+                            <td class="estimate">1.0x</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                Conservative leverage at <strong>1.0x Net Debt / EBITDA</strong> throughout the forecast period. Net cash growing from $3.1B to $6.0B provides ample flexibility for investment and shareholder returns.
+            </div>
+        </div>
+        <div class="slide-num">14 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 15: CASH FLOW & WORKING CAPITAL
+         ========================================= -->
+    <section class="slide" data-slide="14" style="background: var(--bg-secondary);">
+        <div class="slide-content">
+            <h2 class="reveal">Cash Flow Trajectory</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>Key Projections</h3>
+                    <ul class="bullets">
+                        <li>OCF turning positive: <strong>$310M</strong> (2026E) → <strong>$1.05B</strong> (2027E)</li>
+                        <li>CapEx: ~$3.0B/yr (2025-2027), including Crane restart</li>
+                        <li>FCF/Share: $8.55 (2024) → $3.50 (2027E)</li>
+                        <li>FCF Yield: 0.8% (2026E) → 1.0% (2027E)</li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Working Capital Context</h3>
+                    <ul class="bullets">
+                        <li>Historical -$7.3B swing (2023) driven by <strong>collateral and margin deposits</strong> on commodity hedges</li>
+                        <li>Large price moves in nat gas/power → massive collateral flows unrelated to operations</li>
+                        <li>Company guides to <strong>adjusted FCF</strong> stripping out hedging collateral</li>
+                        <li>Projected normalization assumes moderating commodity volatility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">15 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 16: PEER COMP TABLE
+         ========================================= -->
+    <section class="slide" data-slide="15">
+        <div class="slide-content">
+            <h2 class="reveal">Peer Comparison</h2>
+            <div class="table-wrapper reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>CEG</th>
+                            <th>Vistra (VST)</th>
+                            <th>NRG Energy</th>
+                            <th>NextEra (NEE)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Market Cap</td>
+                            <td><strong>~$107B</strong></td>
+                            <td>~$54B</td>
+                            <td>~$34B</td>
+                            <td>~$190B</td>
+                        </tr>
+                        <tr>
+                            <td>Trailing P/E</td>
+                            <td><strong>~35x</strong></td>
+                            <td>~52-56x</td>
+                            <td>~22x</td>
+                            <td>~28x</td>
+                        </tr>
+                        <tr>
+                            <td>Forward P/E</td>
+                            <td><strong>~27x</strong></td>
+                            <td>~14-16x</td>
+                            <td>~17x</td>
+                            <td>~23x</td>
+                        </tr>
+                        <tr>
+                            <td>EV/EBITDA (TTM)</td>
+                            <td><strong>~19-20x</strong></td>
+                            <td>~13x</td>
+                            <td>~12x</td>
+                            <td>~17-18x</td>
+                        </tr>
+                        <tr>
+                            <td>Debt / Equity</td>
+                            <td class="positive"><strong>0.62</strong></td>
+                            <td>3.36</td>
+                            <td class="negative">6.15</td>
+                            <td>1.44</td>
+                        </tr>
+                        <tr>
+                            <td>Div Yield</td>
+                            <td><strong>~0.5%</strong></td>
+                            <td>~0.9%</td>
+                            <td>~1.3%</td>
+                            <td>~2.7%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                CEG trades at a <strong>persistent ~35% premium</strong> to IPP peers since the 2022 Exelon spinoff — justified by best-in-class credit profile (0.62 D/E), carbon-free portfolio, and now transformative PPA contracts and Calpine scale.
+            </div>
+        </div>
+        <div class="slide-num">16 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 17: VALUATION BRIDGE
+         ========================================= -->
+    <section class="slide" data-slide="16" style="background: var(--bg-secondary);">
+        <div class="slide-content">
+            <h2 class="reveal">Implied Price Target: $400-$420</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>Valuation Bridge</h3>
+                    <ul class="bullets">
+                        <li>Pro forma 2026 EPS of <strong>$14.10 × 29x P/E = ~$409</strong></li>
+                        <li>Pro forma 2027 EPS of <strong>$14.90 × 28x P/E = ~$417</strong></li>
+                        <li>Implied range: <strong>$400-$420</strong> (15-21% upside from $347)</li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Valuation Multiples</h3>
+                    <div class="metric-row" style="grid-template-columns: 1fr 1fr;">
+                        <div class="metric-card">
+                            <div class="metric-label">EV/EBITDA '24</div>
+                            <div class="metric-value">21.1x</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">EV/EBITDA '27E</div>
+                            <div class="metric-value positive">18.3x</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">EV/Revenue</div>
+                            <div class="metric-value">4.6-4.8x</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Enterprise Value</div>
+                            <div class="metric-value">~$115B</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                Target relies on <strong>multiple maintenance</strong> at ~28-29x forward P/E with Calpine earnings fully accreted. Upside catalysts not in the base case: additional PPA announcements, faster Crane restart, and capacity factor improvements driving incremental revenue.
+            </div>
+        </div>
+        <div class="slide-num">17 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 18: MANAGEMENT
+         ========================================= -->
+    <section class="slide" data-slide="17">
+        <div class="slide-content">
+            <h2 class="reveal">Management Team</h2>
+            <div class="two-col">
+                <div class="col reveal">
+                    <h3>CEO Joseph Dominguez</h3>
+                    <ul class="bullets">
+                        <li><strong>20-year Exelon veteran</strong></li>
+                        <li>Delivered <strong>448% total shareholder return</strong></li>
+                        <li>Generated <strong>$7.3B in free cash flow</strong></li>
+                        <li>Compensation: 67% FCF metrics, 33% TSR</li>
+                    </ul>
+                </div>
+                <div class="col reveal">
+                    <h3>Key Executives</h3>
+                    <ul class="bullets">
+                        <li><strong>CFO Daniel Eggers</strong> — Former VP Corporate Finance at Exelon; arranged Calpine financing</li>
+                        <li><strong>CNO Chris Mudrick</strong> — Oversees Crane (TMI) restart; 4 years as CNO at Bruce Power</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">18 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 19: RISKS & MITIGANTS
+         ========================================= -->
+    <section class="slide" data-slide="18">
+        <div class="slide-content">
+            <h2 class="reveal">Risks & Mitigants</h2>
+            <div class="risk-grid reveal">
+                <div class="risk-card">
+                    <h4>Policy Exposure</h4>
+                    <p>Stricter eligibility for Zero Emission Credits or IRA tax credits; federal grid access decisions could affect demand</p>
+                    <div class="mitigant">IRA Section 45U nuclear PTC + portfolio diversification across fuels</div>
+                </div>
+                <div class="risk-card">
+                    <h4>Supply / Demand</h4>
+                    <p>Electricity is a commodity — TMI power prices fell from $100 to $25/kWh historically over a six-year period</p>
+                    <div class="mitigant">Long-term PPA contracts with Microsoft and Meta lock in $88/MWh pricing</div>
+                </div>
+                <div class="risk-card">
+                    <h4>Operational / Restart</h4>
+                    <p>Unplanned outages, NRC review delays, and qualified labor for Crane restart — only 2nd U.S. nuclear plant ever restarted</p>
+                    <div class="mitigant">94.6% fleet capacity factor, dedicated Crane hiring, $1B DOE loan secured, steam generators in good condition</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">19 / 20</div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 20: CONCLUSION
+         ========================================= -->
+    <section class="slide conclusion-slide" data-slide="19">
+        <div class="slide-content">
+            <h2 class="reveal">Recommendation: BUY at $347.12</h2>
+            <ul class="bullets reveal">
+                <li><strong>Target: $400-$420</strong> (15-21% upside) based on pro forma EPS accretion at ~28-29x P/E</li>
+                <li>Uniquely positioned at the intersection of <strong>AI-driven power demand</strong> and decarbonization</li>
+                <li>Nuclear's irreplaceable role as <strong>clean, 24/7 baseload energy</strong> — 94.6% capacity factor, improving</li>
+                <li><strong>$26.6B Calpine acquisition</strong> at 7.9x EV/EBITDA transforms scale to ~60 GW</li>
+                <li><strong>20-year PPAs</strong> with Microsoft and Meta at $88/MWh lock in high-margin revenue</li>
+            </ul>
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                <strong>For long-term investors:</strong> Constellation offers a rare combination — dominant market position in an essential, growing industry with multi-decade contract visibility, best-in-class balance sheet (0.62 D/E, 1.0x Net Debt/EBITDA), and compressing valuation multiples as Calpine and Crane earnings accrete.
+            </div>
+        </div>
+        <div class="slide-num">20 / 20</div>
+    </section>
+
+
+    <!-- ===========================================
+         SLIDE PRESENTATION CONTROLLER
+         Handles navigation, animations, progress bar, nav dots
+         =========================================== -->
+    <script>
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.totalSlides = this.slides.length;
+                this.currentSlide = 0;
+                this.isScrolling = false;
+
+                this.progressBar = document.getElementById('progressBar');
+                this.navDots = document.getElementById('navDots');
+
+                this.init();
+            }
+
+            init() {
+                this.createNavDots();
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupScrollNav();
+                this.setupTouchNav();
+                this.updateProgress();
+
+                // Initial visibility
+                this.slides[0].classList.add('visible');
+            }
+
+            /* Navigation dots */
+            createNavDots() {
+                for (let i = 0; i < this.totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    dot.addEventListener('click', () => this.goToSlide(i));
+                    this.navDots.appendChild(dot);
+                }
+            }
+
+            /* Intersection Observer for scroll-triggered animations */
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const idx = Array.from(this.slides).indexOf(entry.target);
+                            if (idx !== -1) {
+                                this.currentSlide = idx;
+                                this.updateProgress();
+                                this.updateNavDots();
+                            }
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            /* Keyboard navigation */
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                        e.preventDefault();
+                        this.nextSlide();
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        this.prevSlide();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.goToSlide(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.goToSlide(this.totalSlides - 1);
+                    }
+                });
+            }
+
+            /* Mouse wheel navigation */
+            setupScrollNav() {
+                let lastScrollTime = 0;
+                document.addEventListener('wheel', (e) => {
+                    const now = Date.now();
+                    if (now - lastScrollTime < 800) return;
+                    lastScrollTime = now;
+
+                    if (e.deltaY > 0) {
+                        this.nextSlide();
+                    } else if (e.deltaY < 0) {
+                        this.prevSlide();
+                    }
+                }, { passive: true });
+            }
+
+            /* Touch/swipe navigation */
+            setupTouchNav() {
+                let touchStartY = 0;
+                let touchStartTime = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.touches[0].clientY;
+                    touchStartTime = Date.now();
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    const deltaY = touchStartY - e.changedTouches[0].clientY;
+                    const deltaTime = Date.now() - touchStartTime;
+
+                    if (Math.abs(deltaY) > 50 && deltaTime < 500) {
+                        if (deltaY > 0) {
+                            this.nextSlide();
+                        } else {
+                            this.prevSlide();
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.totalSlides - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            goToSlide(index) {
+                this.currentSlide = index;
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                this.updateProgress();
+                this.updateNavDots();
+            }
+
+            updateProgress() {
+                const progress = ((this.currentSlide + 1) / this.totalSlides) * 100;
+                this.progressBar.style.width = progress + '%';
+            }
+
+            updateNavDots() {
+                const dots = this.navDots.querySelectorAll('.nav-dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === this.currentSlide);
+                });
+            }
+        }
+
+        // Initialize presentation
+        document.addEventListener('DOMContentLoaded', () => {
+            new SlidePresentation();
+        });
+    </script>
+
+</body>
+</html>
